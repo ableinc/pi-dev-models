@@ -12,12 +12,17 @@ interface TextFieldProps {
 }
 
 export function TextField(props: TextFieldProps) {
+	const id = `field-${props.label.toLowerCase().replace(/\s+/g, "-")}`;
 	return (
 		<div>
-			<label class="block text-xs font-semibold uppercase tracking-wide text-[#8B6348] mb-1">
+			<label
+				for={id}
+				class="block text-xs font-semibold uppercase tracking-wide text-[#8B6348] mb-1"
+			>
 				{props.label}
 			</label>
 			<input
+				id={id}
 				type={props.type ?? "text"}
 				class="w-full text-sm p-2 bg-white border border-[#D9BDA5] rounded-md focus:outline-none focus:border-[#8B6348] transition-colors"
 				value={props.value}
@@ -38,12 +43,17 @@ interface NumberFieldProps {
 }
 
 export function NumberField(props: NumberFieldProps) {
+	const id = `field-${props.label.toLowerCase().replace(/\s+/g, "-")}`;
 	return (
 		<div>
-			<label class="block text-xs font-semibold uppercase tracking-wide text-[#8B6348] mb-1">
+			<label
+				for={id}
+				class="block text-xs font-semibold uppercase tracking-wide text-[#8B6348] mb-1"
+			>
 				{props.label}
 			</label>
 			<input
+				id={id}
 				type="number"
 				class="w-full text-sm p-2 bg-white border border-[#D9BDA5] rounded-md focus:outline-none focus:border-[#8B6348] transition-colors"
 				value={props.value}
@@ -65,9 +75,9 @@ interface ToggleProps {
 export function Toggle(props: ToggleProps) {
 	return (
 		<div class="flex items-center gap-3">
-			<label class="text-xs font-semibold uppercase tracking-wide text-[#8B6348]">
+			<span class="text-xs font-semibold uppercase tracking-wide text-[#8B6348]">
 				{props.label}
-			</label>
+			</span>
 			<button
 				type="button"
 				onClick={() => props.onChange(!props.checked)}
@@ -75,6 +85,7 @@ export function Toggle(props: ToggleProps) {
 					props.checked ? "bg-[#8B6348]" : "bg-[#D9BDA5]"
 				}`}
 				aria-checked={props.checked}
+				aria-label={props.label}
 				role="switch"
 			>
 				<span
@@ -99,6 +110,7 @@ interface JsonFieldProps {
 }
 
 export function JsonField(props: JsonFieldProps) {
+	const id = `json-field-${props.label.toLowerCase().replace(/\s+/g, "-")}`;
 	const serialize = (v: unknown) =>
 		v !== undefined && v !== null ? JSON.stringify(v, null, 2) : "";
 
@@ -131,7 +143,10 @@ export function JsonField(props: JsonFieldProps) {
 	return (
 		<div>
 			<div class="flex items-baseline justify-between mb-1">
-				<label class="text-xs font-semibold uppercase tracking-wide text-[#8B6348]">
+				<label
+					for={id}
+					class="text-xs font-semibold uppercase tracking-wide text-[#8B6348]"
+				>
 					{props.label}
 				</label>
 				<Show when={error()}>
@@ -142,6 +157,7 @@ export function JsonField(props: JsonFieldProps) {
 				<p class="text-xs text-[#9A8070] mb-1">{props.hint}</p>
 			</Show>
 			<textarea
+				id={id}
 				class={`w-full text-xs font-mono p-2 bg-white border rounded-md resize-none focus:outline-none transition-colors ${
 					error()
 						? "border-red-300 focus:border-red-400"

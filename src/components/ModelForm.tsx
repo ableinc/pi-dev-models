@@ -97,10 +97,14 @@ export default function ModelForm(props: Props) {
 					<SectionLabel>Capabilities</SectionLabel>
 
 					<div>
-						<label class="block text-xs font-semibold uppercase tracking-wide text-[#6B7A99] mb-1">
+						<label
+							for="field-input-modalities"
+							class="block text-xs font-semibold uppercase tracking-wide text-[#8B6348] mb-1"
+						>
 							Input Modalities
 						</label>
 						<input
+							id="field-input-modalities"
 							type="text"
 							class="w-full text-sm p-2 bg-white border border-[#D9BDA5] rounded-md focus:outline-none focus:border-[#8B6348] transition-colors"
 							value={(model()?.input ?? []).join(", ")}

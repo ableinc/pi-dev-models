@@ -50,8 +50,9 @@ export default function Sidebar() {
 					{(name) => (
 						<div>
 							{/* Provider row */}
-							<div
-								class={`flex items-center gap-1.5 px-2 py-2 cursor-pointer select-none transition-colors ${
+							<button
+								type="button"
+								class={`w-full flex items-center gap-1.5 px-2 py-2 select-none transition-colors text-left ${
 									isProviderActive(name)
 										? "bg-[#E5CBBA] text-[#3D2010] font-medium"
 										: "hover:bg-[#E5DECF] text-[#2D1F14]"
@@ -59,9 +60,10 @@ export default function Sidebar() {
 								onClick={() => setSelection({ type: "provider", name })}
 							>
 								<button
+									type="button"
 									class="w-4 h-4 flex items-center justify-center text-[10px] text-[#9A8070] hover:text-[#2D1F14] transition-colors shrink-0"
 									onClick={(e) => toggleExpand(name, e)}
-									type="button"
+									aria-label={isExpanded(name) ? "Collapse" : "Expand"}
 								>
 									{isExpanded(name) ? "▼" : "▶"}
 								</button>
@@ -69,14 +71,15 @@ export default function Sidebar() {
 								<span class="text-[11px] text-[#9A8070] shrink-0">
 									{models.providers[name]?.models?.length ?? 0}
 								</span>
-							</div>
+							</button>
 
 							{/* Models list */}
 							<Show when={isExpanded(name)}>
 								<For each={models.providers[name]?.models}>
 									{(model, index) => (
-										<div
-											class={`flex items-center gap-1.5 pl-7 pr-3 py-1.5 cursor-pointer text-sm transition-colors ${
+										<button
+											type="button"
+											class={`w-full flex items-center gap-1.5 pl-7 pr-3 py-1.5 text-sm transition-colors text-left ${
 												isModelActive(name, index())
 													? "bg-[#E5CBBA] text-[#3D2010] font-medium"
 													: "hover:bg-[#E5DECF] text-[#7A6050]"
@@ -98,7 +101,7 @@ export default function Sidebar() {
 													title="Unsaved changes"
 												/>
 											</Show>
-										</div>
+										</button>
 									)}
 								</For>
 							</Show>
