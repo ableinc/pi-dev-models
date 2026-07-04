@@ -49,29 +49,33 @@ export default function Sidebar() {
 				<For each={providerNames()}>
 					{(name) => (
 						<div>
-							{/* Provider row */}
-							<button
-								type="button"
-								class={`w-full flex items-center gap-1.5 px-2 py-2 select-none transition-colors text-left ${
+							{/* Provider row — chevron and label are siblings, not nested buttons */}
+							<div
+								class={`flex items-center gap-1.5 px-2 transition-colors ${
 									isProviderActive(name)
 										? "bg-[#E5CBBA] text-[#3D2010] font-medium"
 										: "hover:bg-[#E5DECF] text-[#2D1F14]"
 								}`}
-								onClick={() => setSelection({ type: "provider", name })}
 							>
 								<button
 									type="button"
-									class="w-4 h-4 flex items-center justify-center text-[10px] text-[#9A8070] hover:text-[#2D1F14] transition-colors shrink-0"
+									class="w-4 h-4 flex items-center justify-center text-[10px] text-[#9A8070] hover:text-[#2D1F14] transition-colors shrink-0 py-2"
 									onClick={(e) => toggleExpand(name, e)}
 									aria-label={isExpanded(name) ? "Collapse" : "Expand"}
 								>
 									{isExpanded(name) ? "▼" : "▶"}
 								</button>
-								<span class="text-sm truncate flex-1">{name}</span>
-								<span class="text-[11px] text-[#9A8070] shrink-0">
-									{models.providers[name]?.models?.length ?? 0}
-								</span>
-							</button>
+								<button
+									type="button"
+									class="flex-1 flex items-center gap-1.5 py-2 text-left select-none min-w-0"
+									onClick={() => setSelection({ type: "provider", name })}
+								>
+									<span class="text-sm truncate flex-1">{name}</span>
+									<span class="text-[11px] text-[#9A8070] shrink-0">
+										{models.providers[name]?.models?.length ?? 0}
+									</span>
+								</button>
+							</div>
 
 							{/* Models list */}
 							<Show when={isExpanded(name)}>
