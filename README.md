@@ -4,7 +4,7 @@ A desktop app for viewing and editing `~/.pi/agent/models.json` — the model co
 
 Built with Tauri 2.0, SolidJS, and Tailwind CSS.
 
-![pi-dev-models]('./screenshots/main.png')
+![pi-dev-models](./screenshots/main.png "pi-dev-models")
 
 ## Features
 
